@@ -1,0 +1,1524 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyBuddy | Premium CBSE Learning</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#F6F4EF;
+  --surface:#fff;
+  --surface2:#F0EDE5;
+  --navy:#101B2D;
+  --gold:#C6A45B;
+  --text:#19263A;
+  --muted:#788292;
+  --border:#E9E3D7;
+  --shadow:0 12px 35px rgba(16,27,45,.07);
+}
+
+[data-theme="dark"] {
+  --bg:#0C1420;
+  --surface:#172338;
+  --surface2:#202F44;
+  --navy:#0C1420;
+  --gold:#D6B66F;
+  --text:#F4F0E7;
+  --muted:#A9B3C0;
+  --border:#304056;
+  --shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:.3s}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+
+/* HEADER */
+header{
+ position:sticky;
+ top:0;
+ z-index:300;
+ background:var(--navy);
+ border-bottom:1px solid #ffffff16;
+}
+
+.navbar{
+ min-height:78px;
+ display:flex;
+ align-items:center;
+ justify-content:flex-start;
+ gap:12px;
+ flex-wrap:wrap;
+ font-size: 25p25
+}
+
+.menu-btn{
+ display:block;
+ order:0;
+ background:#ffffff10;
+ color:white;
+ border:1px solid #ffffff25;
+ padding:10px 13px;
+ border-radius:9px;
+ font-size:19px;
+ font-weight:700;
+ flex-shrink:0;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ color:white;
+ font-size:23px;
+ font-weight:800;
+ order:1;
+ flex-shrink:0;
+}
+
+.logo span,.footer-brand span{color:var(--gold)}
+
+.logo-icon{
+ width:43px;
+ height:43px;
+ display:grid;
+ place-items:center;
+ border:1px solid #C6A45B80;
+ border-radius:13px;
+ color:var(--gold);
+ font-size:22px;
+}
+
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:18px;
+ margin-left:auto;
+}
+
+.nav-links a{
+ color:#D8DEE7;
+ font-size:12px;
+ font-weight:600;
+}
+
+.nav-links a:hover{color:var(--gold)}
+
+.nav-actions{
+ display:flex;
+ gap:9px;
+}
+
+.nav-btn{
+ background:#ffffff10;
+ color:#E9D7AA;
+ border:1px solid #ffffff25;
+ padding:10px 13px;
+ border-radius:9px;
+ font-size:12px;
+ font-weight:700;
+}
+
+/* SIDEBAR */
+.sidebar{
+ position:fixed;
+ top:78px;
+ left:-250px;
+ width:230px;
+ height:calc(100vh - 78px);
+ background:var(--surface);
+ border-right:1px solid var(--border);
+ padding:25px 15px;
+ z-index:200;
+ transition:left .3s ease;
+}
+
+.sidebar.active{left:0}
+
+.sidebar h3{
+ font-size:13px;
+ color:var(--gold);
+ margin-bottom:20px;
+}
+
+.sidebar button{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:14px 12px;
+ margin-bottom:10px;
+ border:0;
+ border-radius:9px;
+ background:var(--surface2);
+ color:var(--text);
+ font-weight:700;
+}
+
+.sidebar button:hover{
+ background:var(--navy);
+ color:white;
+}
+
+.sidebar-overlay{
+ display:none;
+ position:fixed;
+ inset:78px 0 0;
+ background:#0007;
+ z-index:150;
+}
+
+.sidebar-overlay.active{display:block}
+
+main{margin-left:0}
+
+/* HERO */
+.hero-wrap{padding:48px 0 25px}
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ min-height:390px;
+ padding:65px 60px;
+ border-radius:24px;
+ color:white;
+ background:
+ radial-gradient(circle at 85% 15%,#C6A45B38,transparent 30%),
+ linear-gradient(120deg,#101B2D,#1C3049 65%,#34445A);
+ box-shadow:0 24px 55px #101B2D24;
+}
+
+.hero-content{position:relative;z-index:2;max-width:650px}
+
+.eyebrow,.section-kicker{
+ display:block;
+ color:var(--gold);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ margin-bottom:10px;
+}
+
+.hero .eyebrow{color:#E6D3A5;margin-bottom:22px}
+
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(38px,5vw,61px);
+ line-height:1.12;
+ margin-bottom:20px;
+}
+
+.hero h1 span{color:#E6D3A5}
+
+.hero p{
+ max-width:520px;
+ color:#D2DAE4;
+ line-height:1.9;
+ font-size:15px;
+ margin-bottom:28px;
+}
+
+.primary-btn,.gold-btn,.tool-button{
+ background:var(--gold);
+ color:#142033;
+ border:0;
+ padding:13px 20px;
+ border-radius:9px;
+ font-weight:800;
+ font-size:12px;
+}
+
+.hero-note{
+ display:inline-block;
+ margin-left:17px;
+ color:#D5DCE5;
+ font-size:12px;
+}
+
+/* STATS */
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+ margin:25px 0 55px;
+}
+
+.stat-card{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:21px;
+ border:1px solid var(--border);
+ border-radius:14px;
+ background:var(--surface);
+ box-shadow:var(--shadow);
+}
+
+.stat-icon,.subject-icon{
+ width:46px;
+ height:46px;
+ display:grid;
+ place-items:center;
+ border-radius:12px;
+ background:var(--surface2);
+ color:var(--gold);
+ font-size:22px;
+}
+
+.stat-card strong{display:block;font-size:21px}
+.stat-card small{color:var(--muted);font-size:11px}
+
+/* SECTIONS */
+.section{padding:28px 0 35px;scroll-margin-top:100px}
+
+.section-heading{
+ display:flex;
+ align-items:end;
+ justify-content:space-between;
+ gap:20px;
+ margin-bottom:25px;
+}
+
+.section-heading h2,.notes-area h2{
+ font-family:'Playfair Display',serif;
+ font-size:30px;
+}
+
+.section-heading p,.notes-area p{
+ margin-top:7px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+/* CLASSES */
+.class-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:20px;
+}
+
+.class-card,.subject-card,.notes-area,.quiz-box,.admin-box,.tool-card{
+ padding:25px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:16px;
+ box-shadow:var(--shadow);
+}
+
+.class-number{
+ font-family:'Playfair Display',serif;
+ font-size:43px;
+ color:var(--gold);
+ margin-bottom:8px;
+}
+
+.class-card h3,.subject-card h3{margin-bottom:9px}
+
+.class-card p,.subject-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+ margin-bottom:18px;
+}
+
+.outline-btn{
+ background:var(--surface2);
+ color:var(--text);
+ border:1px solid var(--border);
+ padding:11px 17px;
+ border-radius:8px;
+ font-size:12px;
+ font-weight:800;
+}
+
+#selectedClass{
+ margin-top:15px;
+ color:var(--gold);
+ font-size:13px;
+ font-weight:700;
+}
+
+/* SUBJECTS */
+.search-wrap{margin:30px 0 15px}
+
+.search-wrap input,.tool-input,.admin-box input,.admin-box select{
+ width:100%;
+ padding:14px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ background:var(--surface);
+ color:var(--text);
+ outline:none;
+}
+
+.subject-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+
+.subject-icon{margin-bottom:17px}
+
+.subject-card button{
+ width:100%;
+ padding:12px;
+ background:var(--navy);
+ color:#EBD9AA;
+ border:0;
+ border-radius:8px;
+ font-size:12px;
+ font-weight:800;
+}
+
+/* NOTES */
+.notes-area{margin-top:20px;min-height:100px}
+
+.chapter-list{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin:20px 0;
+}
+
+.chapter-btn{
+ text-align:left;
+ padding:14px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ background:var(--surface2);
+ color:var(--text);
+ font-size:12px;
+}
+
+.pdf-item,.tool-item{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:14px;
+ margin-top:10px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:var(--surface2);
+}
+
+.pdf-item a{
+ color:var(--gold);
+ font-size:12px;
+ font-weight:800;
+}
+
+/* QUIZ */
+.quiz-option{
+ display:block;
+ width:100%;
+ text-align:left;
+ margin:9px 0;
+ padding:13px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ background:var(--surface2);
+ color:var(--text);
+}
+
+#quizResult{margin-top:15px;color:var(--gold);font-weight:700}
+
+/* ADMIN */
+.admin-box p{color:var(--muted);font-size:13px;line-height:1.7}
+
+.admin-login-row{
+ display:flex;
+ gap:10px;
+ margin:20px 0;
+}
+
+.admin-login-row input{flex:1;min-width:0}
+
+.upload-panel{
+ display:none;
+ margin-top:20px;
+ padding:20px;
+ background:var(--surface2);
+ border-radius:12px;
+}
+
+.upload-panel label{
+ display:block;
+ margin:14px 0 7px;
+ font-size:12px;
+ font-weight:700;
+}
+
+.upload-panel input,.upload-panel select{width:100%;padding:12px}
+
+#loginMessage{margin-top:10px;color:var(--gold)}
+
+#pdfList{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+
+/* STUDY TOOLS */
+.tool-card h3{margin-bottom:12px}
+.tool-card p{color:var(--muted);font-size:13px;line-height:1.7}
+
+.tool-input{margin:8px 0}
+.tool-button{margin:5px 4px 5px 0}
+
+.tool-button.secondary{
+ background:var(--surface2);
+ color:var(--text);
+ border:1px solid var(--border);
+}
+
+.tool-number{
+ font-family:'Playfair Display',serif;
+ font-size:55px;
+ color:var(--gold);
+ margin:12px 0;
+}
+
+.tool-list{display:grid;gap:10px;margin-top:18px}
+
+.tool-item small{
+ display:block;
+ color:var(--muted);
+ margin-top:5px;
+}
+
+.tool-item button:not(.tool-button){
+ border:0;
+ background:transparent;
+ color:#C47A70;
+ font-weight:800;
+}
+
+.tool-item label{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font-size:13px;
+}
+
+.tool-item.completed{opacity:.65}
+.tool-item.completed .task-name{text-decoration:line-through}
+
+.tool-empty{
+ padding:18px;
+ color:var(--muted);
+ background:var(--surface2);
+ border-radius:10px;
+ font-size:13px;
+}
+
+.timer-display{
+ text-align:center;
+ font-size:clamp(48px,10vw,75px);
+ font-weight:800;
+ color:var(--gold);
+ margin:20px 0;
+ font-variant-numeric:tabular-nums;
+}
+
+#streak,#timetable,#focus,#bookmarks{display:none}
+.tool-section{min-height:65vh}
+
+/* FOOTER */
+footer{
+ margin-top:65px;
+ background:#101B2D;
+ color:#D5DCE6;
+ padding:48px 0 22px;
+}
+
+.footer-top{
+ display:flex;
+ justify-content:space-between;
+ gap:30px;
+ flex-wrap:wrap;
+ padding-bottom:30px;
+}
+
+.footer-brand{
+ font-family:'Playfair Display',serif;
+ font-size:25px;
+ color:white;
+ margin-bottom:10px;
+}
+
+.footer-top p{
+ color:#AEB9C7;
+ font-size:12px;
+ line-height:1.8;
+ max-width:350px;
+}
+
+.footer-links{display:flex;gap:22px;flex-wrap:wrap}
+.footer-links a{font-size:12px}
+
+.footer-bottom{
+ padding-top:20px;
+ border-top:1px solid #ffffff20;
+ text-align:center;
+ font-size:11px;
+ color:#AEB9C7;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+ .nav-links{gap:10px}
+ .nav-links a{font-size:11px}
+ .subject-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px){
+ .navbar{padding:13px 0;gap:9px}
+ .logo{font-size:19px;gap:7px}
+ .logo-icon{width:37px;height:37px}
+ .nav-links{
+  display:none;
+  order:4;
+  width:100%;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:12px 0;
+  margin-left:0;
+ }
+ .nav-links.show{display:flex}
+ .nav-actions{margin-left:auto;gap:5px}
+ .nav-btn{padding:9px 7px;font-size:10px}
+ .hero{padding:42px 25px;min-height:350px}
+ .hero h1{font-size:39px}
+ .hero-note{display:block;margin:15px 0 0}
+ .stats,.class-grid,.subject-grid,.chapter-list,#pdfList{grid-template-columns:1fr}
+ .section-heading h2{font-size:25px}
+ .admin-login-row{flex-direction:column}
+ .sidebar{width:230px}
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-btn {
+  display: block;
+  margin: 0;
+  position: relative;
+right: 30px;
+}
+
+.logo {
+  margin: 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container navbar">
+
+ <div class="brand-group">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+  <a href="#home" class="logo" onclick="showDashboard('home')">
+    <div class="logo-icon">✦</div>
+    Study<span>Buddy.</span>
+  </a>
+</div>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#home" onclick="showDashboard('home')">Home</a>
+   <a href="#classes" onclick="showDashboard('classes')">Classes</a>
+   <a href="#subjects" onclick="showDashboard('subjects')">Subjects</a>
+   <a href="#notes" onclick="showDashboard('notes')">Notes</a>
+   <a href="#quiz" onclick="showDashboard('quiz')">Quiz</a>
+   <a href="#library" onclick="showDashboard('library')">PDF Library</a>
+  </nav>
+
+  <div class="nav-actions">
+   <button class="nav-btn" onclick="toggleLanguage()" id="languageBtn">हिंदी</button>
+   <button class="nav-btn" onclick="toggleTheme()" id="themeBtn">☾ Dark</button>
+  </div>
+ </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="studySidebar">
+ <h3>📚 STUDY TOOLS</h3>
+ <button onclick="openTool('streak')">🔥 Daily Streak</button>
+ <button onclick="openTool('bookmarks')">🔖 My Bookmarks</button>
+ <button onclick="openTool('focus')">⏱️ Focus Timer</button>
+ <button onclick="openTool('timetable')">📅 Study Timetable</button>
+</aside>
+
+<main>
+
+<div id="dashboardView">
+
+<div class="container hero-wrap" id="home">
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div>
+  <h1 id="welcome">Learn Better.<br><span>Achieve More.</span></h1>
+  <p id="description">Your personal CBSE learning companion for Class 9 and Class 10. Explore subjects, discover chapter-wise resources and prepare with confidence.</p>
+  <button class="primary-btn" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">Explore Subjects →</button>
+  <span class="hero-note">✦ Learn at your own pace</span>
+ </div>
+</section>
+
+<div class="stats">
+ <div class="stat-card"><div class="stat-icon">📚</div><div><strong>06</strong><small>Learning Subjects</small></div></div>
+ <div class="stat-card"><div class="stat-icon">🎓</div><div><strong>09–10</strong><small>CBSE Classes</small></div></div>
+ <div class="stat-card"><div class="stat-icon">✧</div><div><strong>24/7</strong><small>Learn Anytime</small></div></div>
+</div>
+</div>
+
+<section class="container section" id="classes">
+ <div class="section-heading"><div><span class="section-kicker">GET STARTED</span><h2>Choose Your Class</h2><p>Select your class to begin learning.</p></div></div>
+ <div class="class-grid">
+  <div class="class-card"><div class="class-number">09</div><h3>Class Nine</h3><p>Build strong concepts and strengthen your foundation.</p><button class="outline-btn" onclick="chooseClass(9)">Select Class 9 →</button></div>
+  <div class="class-card"><div class="class-number">10</div><h3>Class Ten</h3><p>Prepare for your CBSE examinations with chapter-wise resources.</p><button class="outline-btn" onclick="chooseClass(10)">Select Class 10 →</button></div>
+ </div>
+ <div class="class-card" style="margin-top:20px"><div class="class-number">📚</div><h3>Books Library</h3><p>Explore your study books. Our digital books library is coming soon!</p><button class="outline-btn" onclick="showBooks()">Explore Books →</button></div>
+ <p id="selectedClass"></p>
+</section>
+
+<section class="container section" id="subjects">
+ <div class="section-heading"><div><span class="section-kicker">EXPLORE & LEARN</span><h2>Explore Subjects</h2><p>Everything you need, organised in one place.</p></div></div>
+ <div class="search-wrap"><input id="subjectSearch" placeholder="Search for a subject..." oninput="searchSubjects()"></div>
+ <div class="subject-grid">
+  <div class="subject-card"><div class="subject-icon">🔬</div><h3>Science</h3><p>Physics, Chemistry and Biology.</p><button onclick="showNote('science')">Explore Chapters →</button></div>
+  <div class="subject-card"><div class="subject-icon">📐</div><h3>Mathematics</h3><p>Algebra, Geometry and numerical practice.</p><button onclick="showNote('math')">Explore Chapters →</button></div>
+  <div class="subject-card"><div class="subject-icon">🌍</div><h3>Social Science</h3><p>History, Geography, Civics and Economics.</p><button onclick="showNote('social')">Explore Chapters →</button></div>
+  <div class="subject-card"><div class="subject-icon">📖</div><h3>English</h3><p>Literature, grammar and writing skills.</p><button onclick="showNote('english')">Explore Chapters →</button></div>
+  <div class="subject-card"><div class="subject-icon">अ</div><h3>Hindi Course A</h3><p>Kshitij and Kritika learning resources.</p><button onclick="showNote('hindiA')">Explore Chapters →</button></div>
+  <div class="subject-card"><div class="subject-icon">क</div><h3>Hindi Course B</h3><p>Sparsh and Sanchayan learning resources.</p><button onclick="showNote('hindiB')">Explore Chapters →</button></div>
+ </div>
+</section>
+
+<section class="container section" id="notes">
+ <div class="section-heading"><div><span class="section-kicker">YOUR STUDY MATERIAL</span><h2>Chapter-wise Notes</h2><p>Choose a subject to discover its chapters and PDFs.</p></div></div>
+ <div class="notes-area" id="noteContent"><h2>Welcome to your Study Library</h2><p>Select any subject above to view its chapter list and available study PDFs.</p></div>
+</section>
+
+<section class="container section" id="quiz">
+ <div class="section-heading"><div><span class="section-kicker">TEST YOURSELF</span><h2>Knowledge Check</h2><p>A quick question to refresh your concepts.</p></div></div>
+ <div class="quiz-box">
+  <h3>🧠 Science Quick Quiz</h3>
+  <p>Which gas do plants absorb during photosynthesis?</p>
+  <button class="quiz-option" onclick="checkAnswer(this,'Oxygen')">A. Oxygen</button>
+  <button class="quiz-option" onclick="checkAnswer(this,'Carbon dioxide')">B. Carbon dioxide</button>
+  <button class="quiz-option" onclick="checkAnswer(this,'Nitrogen')">C. Nitrogen</button>
+  <button class="quiz-option" onclick="checkAnswer(this,'Hydrogen')">D. Hydrogen</button>
+  <div id="quizResult"></div>
+ </div>
+</section>
+
+<section class="container section" id="library">
+ <div class="section-heading"><div><span class="section-kicker">DIGITAL RESOURCES</span><h2>StudyBuddy PDF Library</h2><p>Access chapter-wise learning material in one place.</p></div></div>
+ <div class="admin-box">
+  <h3>🔐 Admin Access</h3>
+  <p>Sign in to manage and upload PDF learning resources.</p>
+  <div class="admin-login-row"><input type="password" id="adminPassword" placeholder="Enter admin password"><button class="gold-btn" onclick="adminLogin()">Login →</button></div>
+  <p id="loginMessage"></p>
+  <div class="upload-panel" id="adminUpload">
+   <h3>Upload New PDF</h3>
+   <label for="pdfClass">Select Class</label>
+   <select id="pdfClass" onchange="loadPDFChapters()"><option value="9">Class 9</option><option value="10" selected>Class 10</option></select>
+   <label for="pdfSubject">Select Subject</label>
+   <select id="pdfSubject" onchange="loadPDFChapters()"><option value="">Choose Subject</option><option value="science">Science</option><option value="math">Mathematics</option><option value="social">Social Science</option><option value="english">English</option><option value="hindiA">Hindi Course A</option><option value="hindiB">Hindi Course B</option></select>
+   <label for="pdfChapter">Select Chapter</label>
+   <select id="pdfChapter"><option value="">First select subject</option></select>
+   <label for="pdfUpload">Choose PDF File</label>
+   <input type="file" id="pdfUpload" accept="application/pdf">
+   <br><br>
+   <button class="gold-btn" onclick="uploadPDF()">Upload PDF ↑</button>
+  </div>
+ </div>
+ <div id="pdfList"></div>
+</section>
+
+</div>
+
+<!-- DAILY STREAK -->
+<section class="container section tool-section" id="streak">
+ <div class="section-heading"><div><span class="section-kicker">BUILD YOUR HABIT</span><h2>Daily Study Streak 🔥</h2><p>Study regularly and build a learning habit.</p></div></div>
+ <div class="tool-card">
+  <h3>Your Study Journey</h3>
+  <div class="tool-number" id="streakCount">0 Days</div>
+  <p id="streakMessage">Start your first study day today!</p>
+  <p style="margin-top:15px">Longest Streak: <strong id="longestStreak">0 Days</strong></p>
+  <button class="tool-button" id="streakButton" onclick="markStudyDay()">✓ I Studied Today</button>
+ </div>
+</section>
+
+<!-- TIMETABLE -->
+<section class="container section tool-section" id="timetable">
+ <div class="section-heading"><div><span class="section-kicker">PLAN YOUR DAY</span><h2>Study Timetable 📅</h2><p>Create your own study schedule.</p></div></div>
+ <div class="tool-card">
+  <h3>Add a Study Task</h3>
+  <form onsubmit="addStudyTask(event)">
+   <input class="tool-input" id="taskName" placeholder="Enter subject or task" required>
+   <input class="tool-input" id="taskDate" type="date" required>
+   <input class="tool-input" id="taskTime" type="time" required>
+   <button class="tool-button" type="submit">+ Add to Timetable</button>
+  </form>
+  <h3 style="margin-top:25px">My Schedule</h3>
+  <div class="tool-list" id="timetableList"></div>
+ </div>
+</section>
+
+<!-- FOCUS TIMER -->
+<section class="container section tool-section" id="focus">
+ <div class="section-heading"><div><span class="section-kicker">STAY FOCUSED</span><h2>Focus Timer ⏱️</h2><p>Take one task at a time.</p></div></div>
+ <div class="tool-card" style="text-align:center">
+  <h3 id="timerMode">Study Session</h3>
+  <div class="timer-display" id="timerDisplay">30:00</div>
+  <p id="timerMessage">Ready when you are!</p>
+  <div style="margin-top:20px">
+   <button class="tool-button" id="timerStart" onclick="startTimer()">Start</button>
+   <button class="tool-button secondary" onclick="pauseTimer()">Pause</button>
+   <button class="tool-button secondary" onclick="resetTimer()">Reset</button>
+  </div>
+  <div style="margin-top:20px">
+   <button class="tool-button secondary" onclick="setTimerMode('study')">30 Min Study</button>
+   <button class="tool-button secondary" onclick="setTimerMode('break')">5 Min Break</button>
+  </div>
+ </div>
+</section>
+
+<!-- BOOKMARKS -->
+<section class="container section tool-section" id="bookmarks">
+ <div class="section-heading"><div><span class="section-kicker">SAVE FOR LATER</span><h2>My Bookmarks 🔖</h2><p>Your saved chapters in one place.</p></div></div>
+ <div class="tool-card">
+  <h3>Saved Chapters</h3>
+  <div class="tool-list" id="bookmarkList"></div>
+ </div>
+</section>
+
+</main>
+
+<footer id="pageFooter">
+ <div class="container">
+  <div class="footer-top">
+   <div>
+    <div class="footer-brand">Study<span>Buddy.</span></div>
+    <p>Your personal learning companion. Making CBSE learning organised, accessible and enjoyable.</p>
+   </div> 
+   </div>
+  <div class="footer-bottom">© 2026 StudyBuddy. Learn • Practice • Grow© |  Founded by [Manan Goyal] Developed by [Manik Goyal]</div>
+<p>
+  </p>
+
+</p>
+ </div>
+</footer>
+
+<script>
+/* CHAPTER DATABASE */
+const class10Chapters={
+science:["Chemical Reactions and Equations","Acids, Bases and Salts","Metals and Non-metals","Carbon and Its Compounds","Life Processes","Control and Coordination","How do Organisms Reproduce?","Heredity","Light – Reflection and Refraction","The Human Eye and the Colourful World","Electricity","Magnetic Effects of Electric Current","Our Environment"],
+math:["Real Numbers","Polynomials","Pair of Linear Equations in Two Variables","Quadratic Equations","Arithmetic Progressions","Triangles","Coordinate Geometry","Introduction to Trigonometry","Some Applications of Trigonometry","Circles","Areas Related to Circles","Surface Areas and Volumes","Statistics","Probability"],
+social:["The Rise of Nationalism in Europe","Nationalism in India","The Making of a Global World","The Age of Industrialisation","Print Culture and the Modern World","Resources and Development","Forest and Wildlife Resources","Water Resources","Agriculture","Minerals and Energy Resources","Manufacturing Industries","Lifelines of National Economy","Power Sharing","Federalism","Gender, Religion and Caste","Political Parties","Outcomes of Democracy","Development","Sectors of the Indian Economy","Money and Credit","Globalisation and the Indian Economy","Consumer Rights"],
+english:["A Letter to God","Nelson Mandela: Long Walk to Freedom","Two Stories About Flying","From the Diary of Anne Frank","The Hundred Dresses","Glimpses of India","Mijbil the Otter","Madam Rides the Bus","The Sermon at Benares","The Proposal","Dust of Snow","Fire and Ice","A Tiger in the Zoo","How to Tell Wild Animals","The Ball Poem","Amanda!","The Trees","Fog","The Tale of Custard the Dragon","For Anne Gregory"],
+hindiA:["सूरदास के पद","राम-लक्ष्मण-परशुराम संवाद","आत्मकथ्य","उत्साह और अट नहीं रही है","यह दंतुरित मुस्कान और फसल","छाया मत छूना","कन्यादान","संगतकार","नेताजी का चश्मा","बालगोबिन भगत","लखनवी अंदाज़","मानवीय करुणा की दिव्य चमक","एक कहानी यह भी","स्त्री शिक्षा के विरोधी कुतर्कों का खंडन","नौबतखाने में इबादत","संस्कृति"],
+hindiB:["साखी","पद","दोहे","मनुष्यता","पर्वत प्रदेश में पावस","मधुर-मधुर मेरे दीपक जल","तोप","कर चले हम फ़िदा","आत्मत्राण","बड़े भाई साहब","डायरी का एक पन्ना","तताँरा-वामीरो कथा","तीसरी कसम के शिल्पकार शैलेंद्र","गिरगिट","अब कहाँ दूसरे के दुख से दुखी होने वाले","पतझर में टूटी पत्तियाँ","कारतूस"]
+};
+
+const class9Chapters={
+science:["Cell","Tissues","Reproduction","Diversity","Exploring Mixtures and Their Separation","Structure of an Atom","Atoms and Molecules","Motion","Force and Laws of Motion","Work, Energy and Simple Machines","Sound","Earth as a System: Energy, Matter and Life"],
+math:["Number System","Introduction to Polynomials","Sequences and Progressions","Exploring Algebraic Identities","Linear Equations in Two Variables","Coordinate Geometry","Introduction to Euclid's Geometry: Axioms and Postulates","Lines and Angles","Triangles – Congruence Theorems","4-gons (Quadrilaterals)","Circles","Area and Perimeter","Surface Area and Volume","Statistics","Introduction to Probability"],
+social:["Understanding Social Science","Shaping of the Earth's Surface","Atmosphere and Climate","Early Humans and Beginning of Civilisation","India: Land and People","Our Cultural Heritage","Democracy","Elections","Building Blocks in Economics","Life on Earth","Resistance and Resilience","India and the World","Authority","From Ideas to Startups","Smart Ways to Manage Your Finances"],
+english:["Kaveri – Prose Lessons","Kaveri – Poetry Lessons","Reading Comprehension","Grammar","Writing Skills","Literature and Textual Analysis"],
+hindiA:["Hindi R1 – साहित्य अध्ययन","अपठित गद्यांश एवं काव्यांश","व्यावहारिक व्याकरण","रचनात्मक लेखन"],
+hindiB:["Hindi R2 – साहित्य अध्ययन","अपठित बोध","व्यावहारिक भाषा अभ्यास","रचनात्मक अभिव्यक्ति"]
+};
+
+const subjectNames={
+science:"Science",
+math:"Mathematics",
+social:"Social Science",
+english:"English",
+hindiA:"Hindi Course A",
+hindiB:"Hindi Course B"
+};
+
+let currentClass=9;
+let hindi=false;
+let uploadedPDFs=[];
+
+try{
+ uploadedPDFs=JSON.parse(localStorage.getItem("studyBuddyPDFs")||"[]");
+}catch{
+ uploadedPDFs=[];
+}
+
+function getChapters(subject){
+ return (currentClass===9?class9Chapters:class10Chapters)[subject];
+}
+
+function getChaptersForClass(level,subject){
+ return (Number(level)===9?class9Chapters:class10Chapters)[subject];
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+/* NAVIGATION */
+function toggleSidebar(){
+ const sidebar=document.getElementById("studySidebar");
+ const overlay=document.getElementById("sidebarOverlay");
+ sidebar.classList.toggle("active");
+ overlay.classList.toggle("active");
+}
+
+function closeSidebar(){
+ document.getElementById("studySidebar").classList.remove("active");
+ document.getElementById("sidebarOverlay").classList.remove("active");
+}
+
+function openTool(id){
+ closeSidebar();
+ document.getElementById("dashboardView").style.display="none";
+ document.getElementById("pageFooter").style.display="none";
+
+ ["streak","timetable","focus","bookmarks"].forEach(tool=>{
+  document.getElementById(tool).style.display="none";
+ });
+
+ document.getElementById(id).style.display="block";
+ document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});
+
+ document.getElementById("navLinks").classList.remove("show");
+}
+
+function showDashboard(target="home"){
+ ["streak","timetable","focus","bookmarks"].forEach(tool=>{
+  document.getElementById(tool).style.display="none";
+ });
+
+ document.getElementById("dashboardView").style.display="block";
+ document.getElementById("pageFooter").style.display="block";
+ document.getElementById("navLinks").classList.remove("show");
+ closeSidebar();
+
+ setTimeout(()=>{
+  const el=document.getElementById(target);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+ },50);
+}
+
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("show");
+}
+
+/* CLASS AND SUBJECTS */
+function chooseClass(num){
+ currentClass=Number(num);
+ document.getElementById("selectedClass").textContent="✓ You selected Class "+num+"!";
+ document.getElementById("classes").scrollIntoView({behavior:"smooth"});
+}
+
+function showBooks(){
+ document.getElementById("noteContent").innerHTML=
+ '<h2>📚 Books Library</h2><h3 style="color:var(--gold);margin:15px 0">Coming Soon!</h3><p>Our Books Library is under development.</p><br><button class="outline-btn" onclick="closeNotes()">← Back</button>';
+ document.getElementById("notes").scrollIntoView({behavior:"smooth"});
+}
+
+function searchSubjects(){
+ const value=document.getElementById("subjectSearch").value.toLowerCase();
+ document.querySelectorAll(".subject-card").forEach(card=>{
+  card.style.display=card.textContent.toLowerCase().includes(value)?"":"none";
+ });
+}
+
+function showNote(subject){
+ const chapters=getChapters(subject);
+ if(!chapters)return;
+
+ document.getElementById("noteContent").innerHTML=
+ `<h2>Class ${currentClass} · ${subjectNames[subject]}</h2>
+ <p>Select a chapter to view available PDFs.</p>
+ <div class="chapter-list">
+ ${chapters.map((c,i)=>`<button class="chapter-btn" onclick="showChapter('${subject}',${i})">${String(i+1).padStart(2,"0")}. ${escapeHTML(c)}</button>`).join("")}
+ </div>
+ <button class="outline-btn" onclick="closeNotes()">✕ Close</button>`;
+
+ document.getElementById("noteContent").scrollIntoView({behavior:"smooth"});
+}
+
+function showChapter(subject,index){
+ const chapters=getChapters(subject);
+ if(!chapters||!chapters[index])return;
+
+ const chapter=chapters[index];
+ const box=document.getElementById("noteContent");
+
+ const matches=uploadedPDFs.filter(p=>
+  Number(p.classLevel||10)===currentClass &&
+  p.subject===subject &&
+  p.chapter===chapter &&
+  p.url
+ );
+
+ const bookmarked=getBookmarks().some(b=>
+  Number(b.classLevel)===currentClass &&
+  b.subject===subject &&
+  b.chapter===chapter
+ );
+
+ box.innerHTML=
+ `<span class="section-kicker">${subjectNames[subject]}</span>
+ <h2>${escapeHTML(chapter)}</h2>
+ <p>Class ${currentClass} · Chapter ${index+1}</p>
+ <button class="tool-button" onclick="toggleBookmark('${subject}',${index})">🔖 ${bookmarked?"Remove Bookmark":"Add Bookmark"}</button>
+ ${matches.length?
+ '<h3 style="margin-top:20px">Available Study PDFs</h3>'+
+ matches.map(p=>`<div class="pdf-item"><span>📄 ${escapeHTML(p.name)}</span><a href="${escapeHTML(p.url)}" target="_blank" rel="noopener">View PDF ↗</a></div>`).join("")
+ :'<div class="tool-empty" style="margin-top:15px">📂 No PDF uploaded for this chapter yet.</div>'}
+ <br><button class="outline-btn" onclick="showNote('${subject}')">← Back to Chapters</button>`;
+
+ box.scrollIntoView({behavior:"smooth"});
+}
+
+function closeNotes(){
+ document.getElementById("noteContent").innerHTML=
+ "<h2>Welcome to your Study Library</h2><p>Select any subject above to view its chapter list and available study PDFs.</p>";
+}
+
+/* PDF LIBRARY */
+function loadPDFChapters(){
+ const subject=document.getElementById("pdfSubject").value;
+ const level=Number(document.getElementById("pdfClass").value);
+ const select=document.getElementById("pdfChapter");
+
+ select.innerHTML="";
+
+ if(!subject){
+  select.innerHTML='<option value="">Select subject first</option>';
+  return;
+ }
+
+ (getChaptersForClass(level,subject)||[]).forEach((c,i)=>{
+  const o=document.createElement("option");
+  o.value=i;
+  o.textContent=(i+1)+". "+c;
+  select.appendChild(o);
+ });
+}
+
+const GOOGLE_SCRIPT_URL="https://script.google.com/macros/s/AKfycbyBHJIvrvCVCfvGVZwzGQgfXfnN8PavwaQNCYTH_5JHmcasD7e5B62SlJnPxdZkh34e1Q/exec";
+
+async function uploadPDF(){
+ const fileInput=document.getElementById("pdfUpload");
+ const subject=document.getElementById("pdfSubject").value;
+ const level=Number(document.getElementById("pdfClass").value);
+ const chapterIndex=document.getElementById("pdfChapter").value;
+ const file=fileInput.files[0];
+
+ if(!subject||chapterIndex===""||!file){
+  alert("Please select class, subject, chapter and PDF.");
+  return;
+ }
+
+ if(file.type!=="application/pdf"){
+  alert("Only PDF files are allowed.");
+  return;
+ }
+
+ const chapter=getChaptersForClass(level,subject)[Number(chapterIndex)];
+ const button=document.querySelector("#adminUpload .gold-btn");
+
+ button.disabled=true;
+ button.textContent="Uploading...";
+
+ try{
+  const base64=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result.split(",")[1]);
+   reader.onerror=()=>reject(new Error("Could not read PDF"));
+   reader.readAsDataURL(file);
+  });
+
+  const response=await fetch(GOOGLE_SCRIPT_URL,{
+   method:"POST",
+   headers:{"Content-Type":"text/plain"},
+   body:JSON.stringify({
+    fileName:file.name,
+    pdfData:base64,
+    subject,
+    chapter,
+    classLevel:level
+   })
+  });
+
+  const result=await response.json();
+
+  if(!result.success)throw new Error(result.error||"Upload failed");
+
+  const url=result.url||result.fileUrl;
+  if(!url)throw new Error("Apps Script did not return a PDF URL.");
+
+  uploadedPDFs.push({
+   name:file.name,
+   url,
+   subject,
+   chapter,
+   classLevel:level
+  });
+
+  localStorage.setItem("studyBuddyPDFs",JSON.stringify(uploadedPDFs));
+
+  alert("PDF uploaded successfully!");
+  fileInput.value="";
+  displayPDFs();
+
+  currentClass=level;
+  showChapter(subject,Number(chapterIndex));
+
+ }catch(error){
+  alert("Upload error: "+error.message);
+  console.error(error);
+ }finally{
+  button.disabled=false;
+  button.textContent="Upload PDF ↑";
+ }
+}
+
+function displayPDFs(){
+ const list=document.getElementById("pdfList");
+ list.innerHTML="";
+
+ if(!uploadedPDFs.length){
+  list.innerHTML='<div class="notes-area"><p>No PDFs have been uploaded yet.</p></div>';
+  return;
+ }
+
+ uploadedPDFs.forEach(p=>{
+  const item=document.createElement("div");
+  item.className="pdf-item";
+
+  const details=document.createElement("div");
+  const name=document.createElement("strong");
+  const info=document.createElement("small");
+  const link=document.createElement("a");
+
+  name.textContent="📄 "+p.name;
+  info.textContent="Class "+Number(p.classLevel||10)+" · "+(subjectNames[p.subject]||p.subject)+" · "+p.chapter;
+
+  link.href=p.url;
+  link.target="_blank";
+  link.rel="noopener";
+  link.textContent="View PDF ↗";
+
+  details.append(name,document.createElement("br"),info);
+  item.append(details,link);
+  list.append(item);
+ });
+}
+
+const adminPassword="StudyBuddy123";
+
+function adminLogin(){
+ const message=document.getElementById("loginMessage");
+
+ if(document.getElementById("adminPassword").value===adminPassword){
+  document.getElementById("adminUpload").style.display="block";
+  message.textContent="✓ Welcome Admin!";
+  loadPDFChapters();
+ }else{
+  message.textContent="Incorrect password. Try again.";
+ }
+}
+
+/* QUIZ */
+function checkAnswer(button,answer){
+ document.querySelectorAll(".quiz-option").forEach(b=>b.style.borderColor="");
+
+ if(answer==="Carbon dioxide"){
+  button.style.borderColor="#C6A45B";
+  document.getElementById("quizResult").textContent="✓ Correct! Plants absorb carbon dioxide.";
+ }else{
+  button.style.borderColor="#C47A70";
+  document.getElementById("quizResult").textContent="Not quite! The correct answer is Carbon dioxide.";
+ }
+}
+
+/* THEME AND LANGUAGE */
+function toggleTheme(){
+ const next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+ document.documentElement.setAttribute("data-theme",next);
+ localStorage.setItem("studyBuddyTheme",next);
+ updateThemeButton();
+}
+
+function updateThemeButton(){
+ document.getElementById("themeBtn").textContent=
+ document.documentElement.getAttribute("data-theme")==="dark"?"☀ Light":"☾ Dark";
+}
+
+
+function toggleLanguage(){
+  hindi = !hindi;
+
+  document.getElementById("languageBtn").textContent =
+    hindi ? "English" : "हिंदी";
+
+  const translations = {
+    "welcome": [
+      'Learn Better.<br><span>Achieve More.</span>',
+      'बेहतर सीखें।<br><span>आगे बढ़ें।</span>'
+    ],
+    "description": [
+      "Your personal CBSE learning companion for Class 9 and Class 10. Explore subjects, discover chapter-wise resources and prepare with confidence.",
+      "कक्षा 9 और 10 के लिए आपका CBSE अध्ययन साथी। विषयों को जानें, अध्यायवार सामग्री पढ़ें और आत्मविश्वास के साथ तैयारी करें।"
+    ]
+  };
+
+  Object.keys(translations).forEach(id => {
+    const element = document.getElementById(id);
+    if(element){
+      element.innerHTML = translations[id][hindi ? 1 : 0];
+    }
+  });
+}
+
+
+/* DAILY STREAK */
+function dateKey(date){
+ return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+}
+
+function getTodayKey(){return dateKey(new Date())}
+
+function getYesterdayKey(){
+ const d=new Date();
+ d.setDate(d.getDate()-1);
+ return dateKey(d);
+}
+
+function getStudyDates(){
+ try{return JSON.parse(localStorage.getItem("studyBuddyDates")||"[]")}
+ catch{return []}
+}
+
+function calculateStreak(dates){
+ const sorted=[...new Set(dates)].sort().reverse();
+ if(!sorted.length)return 0;
+
+ let current=sorted[0]===getTodayKey()?getTodayKey():
+ sorted[0]===getYesterdayKey()?getYesterdayKey():null;
+
+ if(!current)return 0;
+
+ let count=1;
+
+ for(let i=1;i<sorted.length;i++){
+  const d=new Date(current+"T12:00:00");
+  d.setDate(d.getDate()-1);
+  const expected=dateKey(d);
+
+  if(sorted[i]!==expected)break;
+
+  count++;
+  current=expected;
+ }
+
+ return count;
+}
+
+function markStudyDay(){
+ const dates=getStudyDates();
+ const today=getTodayKey();
+
+ if(dates.includes(today)){
+  alert("You have already marked today's study!");
+  return;
+ }
+
+ dates.push(today);
+ localStorage.setItem("studyBuddyDates",JSON.stringify(dates));
+ renderStreak();
+}
+
+function renderStreak(){
+ const dates=getStudyDates();
+ const streak=calculateStreak(dates);
+ const sorted=[...new Set(dates)].sort();
+
+ let longest=0,run=0,previous=null;
+
+ sorted.forEach(date=>{
+  if(!previous)run=1;
+  else{
+   const d=new Date(previous+"T12:00:00");
+   d.setDate(d.getDate()+1);
+   run=date===dateKey(d)?run+1:1;
+  }
+  longest=Math.max(longest,run);
+  previous=date;
+ });
+
+ document.getElementById("streakCount").textContent=streak+(streak===1?" Day":" Days");
+ document.getElementById("longestStreak").textContent=longest+(longest===1?" Day":" Days");
+
+ const done=dates.includes(getTodayKey());
+ const btn=document.getElementById("streakButton");
+
+ btn.disabled=done;
+ btn.textContent=done?"✓ Today's Study Completed":"✓ I Studied Today";
+
+ document.getElementById("streakMessage").textContent=done?
+ "Great work! Today's study is recorded.":
+ "Complete your study today to continue your streak!";
+}
+
+/* TIMETABLE */
+function getTasks(){
+ try{return JSON.parse(localStorage.getItem("studyBuddyTasks")||"[]")}
+ catch{return []}
+}
+
+function saveTasks(tasks){
+ localStorage.setItem("studyBuddyTasks",JSON.stringify(tasks));
+}
+
+function addStudyTask(event){
+ event.preventDefault();
+
+ const name=document.getElementById("taskName").value.trim();
+ const date=document.getElementById("taskDate").value;
+ const time=document.getElementById("taskTime").value;
+
+ if(!name||!date||!time)return;
+
+ const tasks=getTasks();
+ tasks.push({id:Date.now(),name,date,time,completed:false});
+
+ saveTasks(tasks);
+ event.target.reset();
+ renderTimetable();
+}
+
+function toggleTask(id){
+ const tasks=getTasks();
+ const task=tasks.find(t=>t.id===id);
+
+ if(!task)return;
+
+ task.completed=!task.completed;
+ saveTasks(tasks);
+ renderTimetable();
+}
+
+function deleteTask(id){
+ saveTasks(getTasks().filter(t=>t.id!==id));
+ renderTimetable();
+}
+
+function renderTimetable(){
+ const list=document.getElementById("timetableList");
+ const tasks=getTasks().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+
+ if(!tasks.length){
+  list.innerHTML='<div class="tool-empty">No study tasks yet. Add your first task above!</div>';
+  return;
+ }
+
+ list.innerHTML=tasks.map(t=>
+ `<div class="tool-item ${t.completed?"completed":""}">
+  <label>
+   <input type="checkbox" ${t.completed?"checked":""} onchange="toggleTask(${t.id})">
+   <span>
+    <strong class="task-name">${escapeHTML(t.name)}</strong>
+    <small>${escapeHTML(t.date)} · ${escapeHTML(t.time)}</small>
+   </span>
+  </label>
+  <button onclick="deleteTask(${t.id})" aria-label="Delete task">✕</button>
+ </div>`
+ ).join("");
+}
+
+/* FOCUS TIMER */
+let timerSeconds=1800;
+let timerInterval=null;
+let timerMode="study";
+
+function updateTimerDisplay(){
+ const m=Math.floor(timerSeconds/60);
+ const s=timerSeconds%60;
+
+ document.getElementById("timerDisplay").textContent=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function startTimer(){
+ if(timerInterval!==null||timerSeconds<=0)return;
+
+ document.getElementById("timerMessage").textContent="Your session is running. Stay focused!";
+ document.getElementById("timerStart").textContent="Running...";
+
+ timerInterval=setInterval(()=>{
+  if(timerSeconds>0){
+   timerSeconds--;
+   updateTimerDisplay();
+  }else{
+   clearInterval(timerInterval);
+   timerInterval=null;
+   document.getElementById("timerStart").textContent="Start";
+   document.getElementById("timerMessage").textContent=
+   timerMode==="study"?
+   "Study session complete! Take a short break.":
+   "Break complete! Ready for another study session?";
+  }
+ },1000);
+}
+
+function pauseTimer(){
+ if(timerInterval!==null){
+  clearInterval(timerInterval);
+  timerInterval=null;
+ }
+
+ document.getElementById("timerStart").textContent="Start";
+ document.getElementById("timerMessage").textContent="Timer paused.";
+}
+
+function resetTimer(){
+ pauseTimer();
+ timerSeconds=timerMode==="study"?1800:300;
+ updateTimerDisplay();
+ document.getElementById("timerMessage").textContent="Timer reset. Ready when you are!";
+}
+
+function setTimerMode(mode){
+ pauseTimer();
+ timerMode=mode;
+ timerSeconds=mode==="study"?1800:300;
+
+ document.getElementById("timerMode").textContent=
+ mode==="study"?"Study Session":"Break Time";
+
+ updateTimerDisplay();
+
+ document.getElementById("timerMessage").textContent=
+ mode==="study"?"Time to focus!":"Take a refreshing break!";
+}
+
+/* BOOKMARKS */
+function getBookmarks(){
+ try{return JSON.parse(localStorage.getItem("studyBuddyBookmarks")||"[]")}
+ catch{return []}
+}
+
+function toggleBookmark(subject,index){
+ const chapter=getChapters(subject)[index];
+ if(!chapter)return;
+
+ const bookmarks=getBookmarks();
+
+ const found=bookmarks.findIndex(b=>
+  Number(b.classLevel)===currentClass &&
+  b.subject===subject &&
+  b.chapter===chapter
+ );
+
+ if(found>=0){
+  bookmarks.splice(found,1);
+  alert("Bookmark removed!");
+ }else{
+  bookmarks.push({classLevel:currentClass,subject,chapter});
+  alert("Chapter bookmarked successfully!");
+ }
+
+ localStorage.setItem("studyBuddyBookmarks",JSON.stringify(bookmarks));
+ renderBookmarks();
+ showChapter(subject,index);
+}
+
+function openBookmarkedChapter(index){
+ const item=getBookmarks()[index];
+ if(!item)return;
+
+ currentClass=Number(item.classLevel);
+
+ const chapters=getChapters(item.subject);
+ const chapterIndex=chapters.indexOf(item.chapter);
+
+ if(chapterIndex<0)return;
+
+ showDashboard("notes");
+ showNote(item.subject);
+ showChapter(item.subject,chapterIndex);
+}
+
+function renderBookmarks(){
+ const list=document.getElementById("bookmarkList");
+ const bookmarks=getBookmarks();
+
+ if(!bookmarks.length){
+  list.innerHTML='<div class="tool-empty">No bookmarks yet. Open a chapter and save it using the Bookmark button.</div>';
+  return;
+ }
+
+ list.innerHTML=bookmarks.map((b,i)=>
+ `<div class="tool-item">
+  <div>
+   <strong>${escapeHTML(b.chapter)}</strong>
+   <small>Class ${b.classLevel} · ${escapeHTML(subjectNames[b.subject]||b.subject)}</small>
+   <button class="tool-button secondary" onclick="openBookmarkedChapter(${i})">Open Chapter</button>
+  </div>
+  <button onclick="removeBookmark(${i})" aria-label="Remove bookmark">✕</button>
+ </div>`
+ ).join("");
+}
+
+function removeBookmark(index){
+ const bookmarks=getBookmarks();
+ bookmarks.splice(index,1);
+ localStorage.setItem("studyBuddyBookmarks",JSON.stringify(bookmarks));
+ renderBookmarks();
+}
+
+/* INITIALISE */
+window.addEventListener("DOMContentLoaded",()=>{
+ const savedTheme=localStorage.getItem("studyBuddyTheme")||"light";
+
+ document.documentElement.setAttribute("data-theme",savedTheme);
+
+ updateThemeButton();
+ displayPDFs();
+ loadPDFChapters();
+ renderStreak();
+ renderTimetable();
+ renderBookmarks();
+ updateTimerDisplay();
+});
+</script>
+</body>
+</html>
